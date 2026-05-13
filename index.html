@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edwin Salazar | Portfolio</title>
+
+    <!-- Tailwind (sin darkMode por clase, lo manejamos con clases propias) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+    <!-- CSS separado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- body.dark es el tema por defecto -->
+<body class="dark">
+
+<!-- ========== NAV ========== -->
+<nav class="w-full py-6 sticky top-0 z-50"
+     style="background: linear-gradient(to right, #3b82f6, #06b6d4);">
+
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+        <h1 class="font-bold text-white text-lg"></h1>
+
+        <div class="flex gap-6 text-sm text-white">
+            <a href="#inicio">Inicio</a>
+            <a href="#portfolio">Proyectos</a>
+            <a href="#about">Sobre mí</a>
+            <a href="#trayectoria">Trayectoria</a>
+            <a href="#skills">Skills</a>
+            <a href="#softskills">Soft Skills</a>
+            <a href="#blog">Blog</a>
+            <a href="#cv">CV</a>
+            <a href="#contact">Contacto</a>
+        </div>
+
+        <!-- Botón modo día/noche -->
+        <button id="themeToggle"
+                onclick="toggleTheme()"
+                class="ml-4 text-xl flex items-center justify-center w-10 h-10 rounded-full bg-black/10 hover:bg-black/20 transition text-white">
+            <i id="themeIcon" class="fas fa-moon"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="inicio" class="section fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h1 class="text-4xl md:text-6xl font-bold mb-4">
+            Hola, soy <span class="gradient-text">Edwin Higinio Salazar</span>
+        </h1>
+        <p class="text-secondary mb-2 max-w-xl">
+            Soy <span id="typing-text" class="gradient-text font-semibold"></span><span id="typing-cursor" class="typing-cursor">|</span>
+        </p>
+        <p class="text-secondary mb-6 max-w-xl">
+            Desarrollo soluciones digitales combinando lógica, diseño y rendimiento.
+        </p>
+
+        <div class="flex gap-6 text-2xl">
+            <a href="https://github.com/edwin12es53-max" target="_blank" class="hover:text-blue-400 transition">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/edwin-salazar-438461309/" target="_blank" class="hover:text-blue-400 transition">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="cv.pdf" download class="cv-hero-btn" title="Descargar CV">
+                <i class="fas fa-file-arrow-down"></i>
+                <span>CV</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== PROYECTOS ========== -->
+<section id="portfolio" class="py-24 fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-10">Proyectos</h2>
+
+        <div class="grid md:grid-cols-2 gap-8">
+
+            <!-- PROYECTO 1 -->
+            <div class="card overflow-hidden group cursor-pointer" onclick="openModal('modal1')">
+                <div class="relative">
+                    <img 
+                        src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=2070&auto=format&fit=crop"
+                        alt="Proyecto E-commerce"
+                        class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <p class="text-white font-semibold">Ver proyecto</p>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg mb-2">Grid & FlexE-commerce </h3>
+                    <p class="text-secondary text-sm">
+                        Plataforma de comercio electrónico de segunda mano para reducción de impacto ambiental. Backend en Java y Frontend con HTML/CSS/JavaScript
+                    </p>
+                </div>
+            </div>
+
+            <!-- PROYECTO 2 -->
+            <div class="card overflow-hidden group cursor-pointer">
+                <div class="relative">
+                    <img 
+                        src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop"
+                        alt="App Finanzas"
+                        class="w-full h-56 object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <p class="text-white font-semibold">Ver proyecto</p>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <h3 class="font-bold text-lg mb-2">Hackaton</h3>
+                    <p class="text-secondary text-sm">
+                        Desarrollo de landing page responsiva, enfocada en experiencia de usuario.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========== MODAL ========== -->
+<div id="modal1" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50">
+    <div class="bg-gray-900 p-6 rounded-xl max-w-md mx-4">
+        <h3 class="font-bold text-lg mb-2 text-white">E-commerce Cloud</h3>
+        <p class="text-gray-400 mb-4">
+            Proyecto enfocado en escalabilidad y performance.
+        </p>
+        <button onclick="closeModal('modal1')" class="text-red-400 hover:text-red-300 transition">Cerrar</button>
+    </div>
+</div>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="section fade-up text-center">
+    <div class="max-w-4xl mx-auto px-6">
+        
+        <h2 class="text-3xl md:text-4xl font-bold mb-10">
+            Sobre mí
+        </h2>
+
+        <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 md:p-12 shadow-lg hover:shadow-xl transition-all duration-300">
+            
+            <p class="text-lg md:text-xl text-secondary leading-relaxed text-justify tracking-wide">
+                Desarrollador de software con formación en economía, especializado en la construcción de soluciones web y el análisis de datos aplicado. Con experiencia en desarrollo front-end y back-end, manejo de bases de datos relacionales y metodologías ágiles. Combino pensamiento analítico y visión estratégica con habilidades técnicas para desarrollar productos funcionales y orientados a resultados.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ========== TRAYECTORIA & FORMACIÓN ========== -->
+<section id="trayectoria" class="section fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-12">Trayectoria & Formación</h2>
+
+        <div class="timeline-grid">
+
+            <!-- COLUMNA IZQUIERDA: FORMACIÓN -->
+            <div>
+                <h3 class="timeline-col-title mb-8">
+                    <i class="fas fa-graduation-cap mr-2"></i>Formación
+                </h3>
+
+                <div class="timeline-track">
+
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-dot"></div>
+                        <div class="card p-5">
+                            <span class="timeline-badge">2021 – 2025</span>
+                            <h4 class="font-bold mt-2 mb-1">Licenciatura en Economía</h4>
+                            <p class="timeline-institution">Universidad Nacional Autónoma de México</p>
+                            <p class="text-secondary text-sm mt-2">
+                                Análisis cuantitativo, econometría y teoría económica con enfoque en datos y tecnología aplicada.
+                            </p>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: EXPERIENCIA -->
+            <div>
+                <h3 class="timeline-col-title mb-8">
+                    <i class="fas fa-briefcase mr-2"></i>Experiencia
+                </h3>
+
+                <div class="timeline-track">
+
+
+
+                    <div class="timeline-item fade-up">
+                        <div class="timeline-dot timeline-dot--blue"></div>
+                        <div class="card p-5">
+                            <span class="timeline-badge timeline-badge--blue">2025</span>
+                            <h4 class="font-bold mt-2 mb-1">Asistente de Investigación</h4>
+                            <p class="timeline-institution">Instituto de Investigaciones Económicas · UNAM</p>
+                            <p class="text-secondary text-sm mt-2">
+                                Apoyo en análisis de datos económicos, manejo de bases de datos y elaboración de reportes estadísticos.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CURSOS Y CERTIFICADOS -->
+        <div class="mt-16">
+            <h3 class="timeline-col-title mb-8">
+                <i class="fas fa-certificate mr-2"></i>Cursos & Certificados
+            </h3>
+            <div class="grid md:grid-cols-3 gap-6">
+
+                <div class="card p-5 flex gap-4 items-start">
+                    <div class="cert-icon">
+                        <i class="fas fa-chart-line text-blue-400 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm mb-1">Análisis de Datos con Python</h4>
+                        <p class="text-secondary text-xs">Facultad de Ingenieria (UNAM) · Enero 2024</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills" class="py-24 fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold mb-10">Skills</h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-html5-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>HTML</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-css3-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>CSS</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-javascript-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>JavaScript</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-github-original colored text-2xl group-hover:scale-125 transition"></i>
+                <span>GitHub</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-nodejs-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>Node.js</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-java-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>Java</span>
+            </div>
+
+            <div class="card p-4 flex items-center gap-3 group hover:scale-105 transition">
+                <i class="devicon-bootstrap-plain colored text-2xl group-hover:scale-125 transition"></i>
+                <span>Bootstrap</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========== SOFT SKILLS ========== -->
+<section id="softskills" class="py-24 fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <p class="perfil-label mb-3"><i class="fas fa-brain mr-2"></i>Habilidades blandas</p>
+        <h2 class="text-3xl font-bold mb-10">Soft Skills</h2>
+
+        <div class="soft-grid">
+
+            <div class="soft-card card p-6 fade-up">
+                <div class="soft-icon-wrap">
+                    <i class="fas fa-lightbulb soft-icon"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Resolución de problemas</h3>
+                <p class="text-secondary text-sm leading-relaxed">
+                    Capacidad para analizar situaciones complejas y encontrar soluciones eficientes, aplicando pensamiento crítico tanto en código como en contextos económicos.
+                </p>
+            </div>
+
+            <div class="soft-card card p-6 fade-up">
+                <div class="soft-icon-wrap">
+                    <i class="fas fa-users soft-icon"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Trabajo en equipo</h3>
+                <p class="text-secondary text-sm leading-relaxed">
+                    Experiencia colaborando en proyectos académicos y de investigación, adaptándome a distintos roles y contribuyendo activamente al logro de metas comunes.
+                </p>
+            </div>
+
+
+            <div class="soft-card card p-6 fade-up">
+                <div class="soft-icon-wrap">
+                    <i class="fas fa-comments soft-icon"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Comunicación efectiva</h3>
+                <p class="text-secondary text-sm leading-relaxed">
+                    Capacidad para transmitir ideas técnicas de forma clara a distintos públicos, desde clientes no técnicos hasta equipos de desarrollo.
+                </p>
+            </div>
+
+            <div class="soft-card card p-6 fade-up">
+                <div class="soft-icon-wrap">
+                    <i class="fas fa-seedling soft-icon"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Aprendizaje continuo</h3>
+                <p class="text-secondary text-sm leading-relaxed">
+                    Mentalidad de crecimiento constante: siempre explorando nuevas tecnologías, metodologías y enfoques para mantenerse actualizado en un campo en evolución.
+                </p>
+            </div>
+
+            <div class="soft-card card p-6 fade-up">
+                <div class="soft-icon-wrap">
+                    <i class="fas fa-arrows-spin soft-icon"></i>
+                </div>
+                <h3 class="font-bold text-lg mb-2">Adaptabilidad</h3>
+                <p class="text-secondary text-sm leading-relaxed">
+                    Facilidad para ajustarme a nuevos entornos, herramientas y requerimientos, respondiendo con flexibilidad a los cambios en proyectos y contextos laborales.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ========== BLOG ========== -->
+<section id="blog" class="py-24 fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <p class="perfil-label mb-3"><i class="fas fa-pen-nib mr-2"></i>Escritura & reflexiones</p>
+        <h2 class="text-3xl font-bold mb-10">Blog</h2>
+
+        <div class="blog-grid">
+
+            <!-- ARTÍCULO DESTACADO -->
+            <article class="blog-featured card overflow-hidden fade-up">
+                <div class="blog-featured-img">
+                    <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=1776&auto=format&fit=crop"
+                         alt="Economía y código"
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="blog-featured-overlay">
+                        <span class="blog-tag">Economía & Tech</span>
+                    </div>
+                </div>
+                <div class="p-7">
+                    <p class="blog-date">12 de marzo, 2025</p>
+                    <h3 class="blog-title">¿Por qué un economista debería aprender a programar?</h3>
+                    <p class="text-secondary text-sm leading-relaxed mt-3">
+                        La intersección entre economía y tecnología es cada vez más poderosa. Exploro cómo el pensamiento económico y las habilidades de desarrollo se complementan para crear soluciones más inteligentes.
+                    </p>
+                    <a href="#" class="blog-read-more mt-5">
+                        Leer artículo <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- ARTÍCULOS SECUNDARIOS -->
+            <div class="blog-side">
+
+                <article class="blog-card card overflow-hidden fade-up">
+                    <div class="blog-card-inner">
+                        <div class="blog-card-img">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?q=80&w=1769&auto=format&fit=crop"
+                                 alt="JavaScript" class="w-full h-full object-cover">
+                        </div>
+                        <div class="blog-card-body">
+                            <span class="blog-tag blog-tag--sm">JavaScript</span>
+                            <p class="blog-date mt-2">5 de febrero, 2025</p>
+                            <h3 class="blog-title blog-title--sm">Mis aprendizajes tras un año escribiendo JavaScript</h3>
+                            <a href="#" class="blog-read-more blog-read-more--sm mt-3">
+                                Leer <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card card overflow-hidden fade-up">
+                    <div class="blog-card-inner">
+                        <div class="blog-card-img">
+                            <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?q=80&w=1770&auto=format&fit=crop"
+                                 alt="Datos" class="w-full h-full object-cover">
+                        </div>
+                        <div class="blog-card-body">
+                            <span class="blog-tag blog-tag--sm">Datos</span>
+                            <p class="blog-date mt-2">18 de enero, 2025</p>
+                            <h3 class="blog-title blog-title--sm">Visualizar datos económicos con Python y Matplotlib</h3>
+                            <a href="#" class="blog-read-more blog-read-more--sm mt-3">
+                                Leer <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card card overflow-hidden fade-up">
+                    <div class="blog-card-inner">
+                        <div class="blog-card-img">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1770&auto=format&fit=crop"
+                                 alt="Metodologías" class="w-full h-full object-cover">
+                        </div>
+                        <div class="blog-card-body">
+                            <span class="blog-tag blog-tag--sm">Productividad</span>
+                            <p class="blog-date mt-2">3 de enero, 2025</p>
+                            <h3 class="blog-title blog-title--sm">Cómo organizo mis proyectos con metodologías ágiles</h3>
+                            <a href="#" class="blog-read-more blog-read-more--sm mt-3">
+                                Leer <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CV ========== -->
+<section id="cv" class="section fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-6">Currículum</h2>
+
+        <div class="card p-6 flex justify-between items-center">
+            <span>Descargar mi CV</span>
+            <a href="cv.pdf" download class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition">
+                Descargar
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="section fade-up">
+    <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-2xl font-bold mb-6">Contacto</h2>
+
+        <div class="card p-6 max-w-md">
+            <p class="text-secondary mb-2">Email:</p>
+            <p class="font-bold">edwin12.es53@gmail.com</p>
+        </div>
+    </div>
+</section>
+
+<footer class="text-center pb-6 pt-4">
+    © 2026 Edwin Higinio Salazar
+</footer>
+
+<!-- ========== SCRIPTS ========== -->
+<script>
+    /* --- MODO DÍA / NOCHE --- */
+    function toggleTheme() {
+        const body = document.body;
+        const icon = document.getElementById('themeIcon');
+
+        if (body.classList.contains('dark')) {
+            body.classList.replace('dark', 'light');
+            icon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            body.classList.replace('light', 'dark');
+            icon.classList.replace('fa-sun', 'fa-moon');
+        }
+    }
+
+    /* --- MODALES --- */
+    function openModal(id) {
+        const modal = document.getElementById(id);
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeModal(id) {
+        const modal = document.getElementById(id);
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+
+        /* --- TYPING EFFECT --- */
+    const roles = [
+        'Desarrollador Web',
+        'Economísta',
+    ];
+
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingEl = document.getElementById('typing-text');
+
+    function type() {
+        const current = roles[roleIndex];
+
+        if (isDeleting) {
+            typingEl.textContent = current.substring(0, charIndex - 1);
+            charIndex--;
+        } else {
+            typingEl.textContent = current.substring(0, charIndex + 1);
+            charIndex++;
+        }
+
+        let speed = isDeleting ? 60 : 100;
+
+        if (!isDeleting && charIndex === current.length) {
+            // Pausa al terminar de escribir
+            speed = 1800;
+            isDeleting = true;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            speed = 400;
+        }
+
+        setTimeout(type, speed);
+    }
+
+    type();
+
+    /* --- FADE UP al hacer scroll --- */
+    const fadeObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => fadeObserver.observe(el));
+
+    /* --- SKILL BARS --- */
+    const skillObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.skill-bar').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            }
+        });
+    });
+
+    const skillsSection = document.querySelector('#skills');
+    if (skillsSection) skillObserver.observe(skillsSection);
+</script>
+
+</body>
+</html>

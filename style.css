@@ -1,0 +1,343 @@
+/* ===========================
+   EDWIN SALAZAR | PORTFOLIO
+   style.css
+=========================== */
+
+/* ===== BLOG CARDS ===== */
+
+/* Contenedor interno (imagen + texto) */
+.blog-card-inner {
+    display: flex;
+    gap: 16px;
+    align-items: center; /* cambia a flex-start si quieres estilo más editorial */
+}
+
+/* Imagen pequeña */
+.blog-card-img {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* Imagen dentro */
+.blog-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Cuerpo del texto */
+.blog-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Título pequeño */
+.blog-title--sm {
+    line-height: 1.3;
+}
+
+/* ===== IMAGEN DESTACADA ===== */
+
+.blog-featured-img {
+    height: 300px; /* ajusta si quieres más alto */
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+/* Imagen destacada */
+.blog-featured-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Hover suave */
+.blog-featured:hover img {
+    transform: scale(1.05);
+}
+
+/* ===== EXTRA PRO ===== */
+
+/* Sombra + transición tipo card */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* Opcional: proporción perfecta en vez de altura fija */
+/*
+.blog-featured-img {
+    aspect-ratio: 16 / 9;
+}
+*/
+
+.typing-cursor {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- BASE BODY --- */
+body {
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* Modo oscuro (por defecto) */
+body.dark {
+    background: #050505;
+    color: #ffffff;
+}
+
+/* Modo claro */
+body.light {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* --- SECCIONES --- */
+.section {
+    padding: 100px 0;
+}
+
+/* --- CARDS --- */
+.card {
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+body.dark .card {
+    background: rgba(59, 130, 246, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+body.light .card {
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.35);
+}
+
+/* --- TEXTO GRADIENTE --- */
+.gradient-text {
+    background: linear-gradient(to right, #3b82f6, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --- TEXTO SECUNDARIO --- */
+body.dark .text-secondary {
+    color: #9ca3af;
+}
+
+body.light .text-secondary {
+    color: #475569;
+}
+
+/* --- SKILL BAR --- */
+.skill-bar {
+    width: 0;
+    transition: width 1.5s ease;
+}
+
+/* --- FADE UP ANIMATION --- */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- TRAYECTORIA & FORMACIÓN --- */
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+}
+
+@media (max-width: 768px) {
+    .timeline-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+.timeline-col-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+body.dark .timeline-col-title {
+    color: #9ca3af;
+}
+
+body.light .timeline-col-title {
+    color: #475569;
+}
+
+.timeline-track {
+    position: relative;
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.timeline-track::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+}
+
+body.dark .timeline-track::before {
+    background: rgba(59, 130, 246, 0.25);
+}
+
+body.light .timeline-track::before {
+    background: rgba(59, 130, 246, 0.3);
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -21px;
+    top: 16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid #6b7280;
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.timeline-dot--blue {
+    border-color: #3b82f6;
+}
+
+.timeline-item:hover .timeline-dot {
+    background: #6b7280;
+    transform: scale(1.2);
+}
+
+.timeline-item:hover .timeline-dot--blue {
+    background: #3b82f6;
+}
+
+.timeline-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 2px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+
+body.dark .timeline-badge {
+    background: rgba(107, 114, 128, 0.2);
+    color: #9ca3af;
+}
+
+body.light .timeline-badge {
+    background: rgba(107, 114, 128, 0.1);
+    color: #64748b;
+}
+
+.timeline-badge--blue {
+    background: rgba(59, 130, 246, 0.15) !important;
+    color: #3b82f6 !important;
+}
+
+.timeline-institution {
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+body.dark .timeline-institution {
+    color: #60a5fa;
+}
+
+body.light .timeline-institution {
+    color: #2563eb;
+}
+
+.cert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+body.dark .cert-icon {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+body.light .cert-icon {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* --- FOOTER --- */
+body.dark footer {
+    color: #6b7280;
+}
+
+body.light footer {
+    color: #94a3b8;
+}
+
+/* --- ICONOS GITHUB (devicon) en modo claro --- */
+body.light .devicon-github-original {
+    filter: invert(1) brightness(0.4);
+}
+
+/* --- NAV LINKS --- */
+nav a {
+    transition: opacity 0.2s;
+}
+
+nav a:hover {
+    opacity: 0.75;
+}
+
+/* --- BOTÓN TEMA --- */
+#themeToggle {
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#themeToggle:hover {
+    transform: scale(1.1);
+}
